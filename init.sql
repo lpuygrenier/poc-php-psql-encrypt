@@ -23,3 +23,10 @@ SELECT
         'secret_key'
     ) AS encrypted_value
 FROM generate_series(0, 199999) AS i;
+
+-- Create poc table
+CREATE TABLE poc_java (
+    id SERIAL PRIMARY KEY,
+    value VARCHAR,
+    encrypted_value BYTEA
+);

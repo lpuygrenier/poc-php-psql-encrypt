@@ -12,9 +12,24 @@ public class Main {
         SessionFactory sessionFactory = new Configuration().configure().buildSessionFactory();
 
         try (Session session = sessionFactory.openSession()) {
+
+            // Query 3: Hibernate query
+            long start3 = System.nanoTime();
+            List<PocJava> pocs = session.createQuery("FROM PocJava ORDER BY encryptedValue DESC", PocJava.class).getResultList();
+            long end3 = System.nanoTime();
+            System.out.println("Query 3 time: " + (end3 - start3) / 1_000_000.0 + " ms");
+
+            var poc = pocs.getFirst();
+            if (poc != null) {
+                System.out.println("ID: " + poc.getId());
+                System.out.println("Value: " + poc.getValue());
+                System.out.println("Decrypted Value: " + poc.getEncryptedValue()); // Now decrypted automatically
+            }
+
+
             // Query 1: Raw select
             long start1 = System.nanoTime();
-            List<Object[]> results1 = session.createNativeQuery("SELECT id, value, encrypted_value FROM poc ORDER BY encrypted_value DESC LIMIT 1", Object[].class).getResultList();
+            List<Object[]> results1 = session.createNativeQuery("SELECT id, value, encrypted_value FROM poc ORDER BY encrypted_value DESC", Object[].class).getResultList();
             long end1 = System.nanoTime();
             System.out.println("Query 1 time: " + (end1 - start1) / 1_000_000.0 + " ms");
             if (!results1.isEmpty()) {
@@ -36,16 +51,7 @@ public class Main {
                 System.out.println("Decrypted Value: " + row[2]);
             }
 
-            // Query 3: Hibernate query
-            long start3 = System.nanoTime();
-            Poc poc = session.createQuery("FROM Poc ORDER BY encryptedValue DESC", Poc.class).setMaxResults(1).uniqueResult();
-            long end3 = System.nanoTime();
-            System.out.println("Query 3 time: " + (end3 - start3) / 1_000_000.0 + " ms");
-            if (poc != null) {
-                System.out.println("ID: " + poc.getId());
-                System.out.println("Value: " + poc.getValue());
-                System.out.println("Decrypted Value: " + poc.getValue()); // Assuming value is plain
-            }
+
         } finally {
             sessionFactory.close();
         }

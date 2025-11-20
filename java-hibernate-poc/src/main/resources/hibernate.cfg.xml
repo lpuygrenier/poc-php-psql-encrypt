@@ -6,11 +6,11 @@
     <session-factory>
         <property name="hibernate.connection.driver_class">org.postgresql.Driver</property>
         <property name="hibernate.connection.url">jdbc:postgresql://localhost:5432/pocdb</property>
-        <property name="hibernate.connection.username">pocuser</property>
-        <property name="hibernate.connection.password">pocpass</property>
+        <property name="hibernate.connection.username">pocdb</property>
         <property name="hibernate.dialect">org.hibernate.dialect.PostgreSQLDialect</property>
         <property name="hibernate.show_sql">true</property>
         <property name="hibernate.hbm2ddl.auto">validate</property>
         <mapping class="com.example.pocpsql.Poc"/>
+        <mapping class="com.example.pocpsql.PocJava"/>
     </session-factory>
 </hibernate-configuration>
